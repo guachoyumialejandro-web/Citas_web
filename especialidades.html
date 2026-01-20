@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especialidades - AppoinMed</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Formulario.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0d47a1 0%, #1565c0 50%, #1976d2 100%);
+            min-height: 100vh;
+        }
+
+        main {
+            padding-top: 110px;
+        }
+
+        .especialidades-container {
+            max-width: 1100px;
+            margin: 80px auto 40px;
+            padding: 50px 30px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .especialidades-container h1 {
+            color: #0d47a1;
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            margin: 0 0 30px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .especialidades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin-bottom: 50px;
+        }
+
+        .especialidad-card {
+            background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+            color: white;
+            padding: 36px 28px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(13, 71, 161, 0.15);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .especialidad-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(13, 71, 161, 0.25);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .especialidad-card h3 {
+            font-size: 24px;
+            margin: 20px 0 12px 0;
+            font-weight: 700;
+        }
+
+        .especialidad-card p {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+            color: rgba(255, 255, 255, 0.97);
+        }
+
+        .especialidad-card .doctores-count {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .especialidades-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+            background: #f8f9fa;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .especialidades-table thead {
+            background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+        }
+
+        .especialidades-table th {
+            color: white;
+            padding: 18px 16px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .especialidades-table td {
+            padding: 16px;
+            border-bottom: 1px solid #e3f2fd;
+            color: #555555;
+            font-size: 15px;
+        }
+
+        .especialidades-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .especialidades-table tbody tr:hover {
+            background: #e3f2fd;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .especialidades-container {
+                margin: 60px 20px;
+                padding: 40px;
+            }
+
+            .especialidades-container h1 {
+                font-size: 28px;
+            }
+
+            .especialidades-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            main {
+                padding-top: 100px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .especialidades-container {
+                margin: 40px 15px;
+                padding: 28px;
+                border-radius: 12px;
+            }
+
+            main {
+                padding-top: 90px;
+            }
+
+            .especialidades-container h1 {
+                font-size: 22px;
+                margin-bottom: 25px;
+            }
+
+            .especialidades-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .especialidad-card {
+                padding: 28px 24px;
+            }
+
+            .especialidad-card h3 {
+                font-size: 20px;
+            }
+
+            .especialidades-table {
+                font-size: 13px;
+            }
+
+            .especialidades-table th,
+            .especialidades-table td {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR DINÁMICO -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span>🏥 AppoinMed</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="doctores.html">Doctores</a></li>
+                <li><a href="especialidades.html">Especialidades</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                <li><a href="index.html#agendar" class="oculto" id="linkAgendar">Agendar</a></li>
+                <li><a href="index.html#citas" class="oculto" id="linkCitas">Mis Citas</a></li>
+                <li><a href="index.html#perfil" class="oculto" id="linkPerfil">Perfil</a></li>
+                <li><a href="#" onclick="logoutFromPage()" class="oculto logout-btn" id="btnLogout">Salir</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <div class="especialidades-container">
+            <h1>Especialidades Médicas</h1>
+
+            <div class="especialidades-grid">
+                <!-- Cardiología -->
+                <div class="especialidad-card">
+                    <div style="font-size: 40px; margin-bottom: 10px;">❤️</div>
+                    <h3>Cardiología</h3>
+                    <p>Cuidado del corazón y sistema cardiovascular</p>
+                    <div class="doctores-count">👨‍⚕️ 5 Doctores disponibles</div>
+                </div>
+
+                <!-- Pediatría -->
+                <div class="especialidad-card">
+                    <div style="font-size: 40px; margin-bottom: 10px;">👶</div>
+                    <h3>Pediatría</h3>
+                    <p>Medicina especializada para niños</p>
+                    <div class="doctores-count">👩‍⚕️ 4 Doctoras disponibles</div>
+                </div>
+
+                <!-- Dermatología -->
+                <div class="especialidad-card">
+                    <div style="font-size: 40px; margin-bottom: 10px;">💆</div>
+                    <h3>Dermatología</h3>
+                    <p>Cuidado y tratamiento de la piel</p>
+                    <div class="doctores-count">👨‍⚕️ 3 Doctores disponibles</div>
+                </div>
+
+                <!-- Ginecología -->
+                <div class="especialidad-card">
+                    <div style="font-size: 40px; margin-bottom: 10px;">👩‍⚕️</div>
+                    <h3>Ginecología</h3>
+                    <p>Salud reproductiva femenina</p>
+                    <div class="doctores-count">👩‍⚕️ 4 Doctoras disponibles</div>
+                </div>
+
+                <!-- Oftalmología -->
+                <div class="especialidad-card">
+                    <div style="font-size: 40px; margin-bottom: 10px;">👁️</div>
+                    <h3>Oftalmología</h3>
+                    <p>Cuidado de la visión y los ojos</p>
+                    <div class="doctores-count">👨‍⚕️ 2 Doctores disponibles</div>
+                </div>
+
+                <!-- Psicología -->
+                <div class="especialidad-card">
+                    <div style="font-size: 40px; margin-bottom: 10px;">🧠</div>
+                    <h3>Psicología</h3>
+                    <p>Salud mental y bienestar emocional</p>
+                    <div class="doctores-count">👩‍⚕️ 3 Doctoras disponibles</div>
+                </div>
+            </div>
+
+            <!-- TABLA DE ESPECIALIDADES -->
+            <table class="especialidades-table">
+                <thead>
+                    <tr>
+                        <th>Especialidad</th>
+                        <th>Descripción</th>
+                        <th>Doctores</th>
+                        <th>Disponibilidad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Cardiología</strong></td>
+                        <td>Diagnóstico y tratamiento de enfermedades del corazón</td>
+                        <td>5</td>
+                        <td>Lunes - Viernes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pediatría</strong></td>
+                        <td>Atención médica para recién nacidos, niños y adolescentes</td>
+                        <td>4</td>
+                        <td>Lunes - Sábado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dermatología</strong></td>
+                        <td>Tratamiento de enfermedades y condiciones de la piel</td>
+                        <td>3</td>
+                        <td>Martes - Viernes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ginecología</strong></td>
+                        <td>Cuidado de la salud reproductiva y urinaria femenina</td>
+                        <td>4</td>
+                        <td>Lunes - Viernes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Oftalmología</strong></td>
+                        <td>Examen y tratamiento de problemas visuales</td>
+                        <td>2</td>
+                        <td>Lunes - Sábado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Psicología</strong></td>
+                        <td>Evaluación y tratamiento de problemas de salud mental</td>
+                        <td>3</td>
+                        <td>Martes - Viernes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 AppoinMed - Sistema de Citas Médicas. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Verificar si el usuario está autenticado cuando carga la página
+        function verificarAutenticacion() {
+            const usuarioGuardado = localStorage.getItem('usuarioActual');
+            if (usuarioGuardado) {
+                const usuario = JSON.parse(usuarioGuardado);
+                mostrarInterfazAutenticada(usuario);
+            }
+        }
+
+        // Mostrar interfaz autenticada
+        function mostrarInterfazAutenticada(usuario) {
+            document.getElementById('linkAgendar').classList.remove('oculto');
+            document.getElementById('linkCitas').classList.remove('oculto');
+            document.getElementById('linkPerfil').classList.remove('oculto');
+            document.getElementById('btnLogout').classList.remove('oculto');
+        }
+
+        // Logout desde esta página
+        function logoutFromPage() {
+            localStorage.removeItem('usuarioActual');
+            sessionStorage.clear();
+            document.getElementById('linkAgendar').classList.add('oculto');
+            document.getElementById('linkCitas').classList.add('oculto');
+            document.getElementById('linkPerfil').classList.add('oculto');
+            document.getElementById('btnLogout').classList.add('oculto');
+            window.location.href = 'index.html';
+        }
+
+        // Verificar autenticación al cargar
+        window.addEventListener('load', verificarAutenticacion);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros - AppoinMed</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Formulario.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0d47a1 0%, #1565c0 50%, #1976d2 100%);
+            min-height: 100vh;
+        }
+
+        main {
+            padding-top: 110px;
+        }
+
+        .nosotros-container {
+            max-width: 1100px;
+            margin: 80px auto 40px;
+            padding: 50px 30px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .nosotros-intro {
+            background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 14px;
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 35px rgba(13, 71, 161, 0.15);
+        }
+
+        .nosotros-intro h2 {
+            margin-top: 0;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nosotros-intro p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.97);
+        }
+
+        .nosotros-container h2 {
+            color: #0d47a1;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            margin-top: 50px;
+        }
+
+        .nosotros-container h2:first-child {
+            margin-top: 0;
+        }
+
+        .nosotros-container p {
+            color: #555555;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .valores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .valor-card {
+            background: #f8f9fa;
+            padding: 36px 28px;
+            border-radius: 14px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .valor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(13, 71, 161, 0.15);
+            border-color: #1976d2;
+        }
+
+        .valor-card .icono {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .valor-card h3 {
+            color: #0d47a1;
+            margin: 15px 0;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .valor-card p {
+            color: #666666;
+            line-height: 1.7;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .estadisticas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f4fa 100%);
+            padding: 50px 40px;
+            border-radius: 14px;
+            border: 1px solid #e3f2fd;
+        }
+
+        .estadistica {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .estadistica .numero {
+            font-size: 36px;
+            font-weight: 700;
+            color: #0d47a1;
+        }
+
+        .estadistica .label {
+            color: #666666;
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .equipo {
+            margin-top: 50px;
+        }
+
+        .equipo h2 {
+            color: #0d47a1;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .equipo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+        }
+
+        .miembro {
+            background: #f8f9fa;
+            padding: 32px 24px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .miembro:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(13, 71, 161, 0.15);
+            border-color: #1976d2;
+        }
+
+        .miembro .avatar {
+            font-size: 56px;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .miembro h4 {
+            color: #0d47a1;
+            margin: 12px 0 6px 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .miembro .cargo {
+            color: #666666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .mision-vision {
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f4fa 100%);
+            padding: 50px 40px;
+            border-radius: 14px;
+            margin-top: 50px;
+            border: 1px solid #e3f2fd;
+        }
+
+        .mision-vision h2 {
+            color: #0d47a1;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .mision-vision-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .mision-vision-grid h3 {
+            color: #0d47a1;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .mision-vision-grid p {
+            color: #666666;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        footer {
+            background: linear-gradient(90deg, #0d47a1 0%, #1565c0 100%);
+            color: white;
+            text-align: center;
+            padding: 32px 20px;
+            margin-top: 60px;
+            border-top: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 -4px 20px rgba(13, 71, 161, 0.12);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .nosotros-container {
+                margin: 60px 20px;
+                padding: 40px;
+            }
+
+            .nosotros-intro {
+                padding: 40px 30px;
+                margin-bottom: 40px;
+            }
+
+            .nosotros-intro h2 {
+                font-size: 26px;
+            }
+
+            .valores, .estadisticas {
+                gap: 20px;
+            }
+
+            .mision-vision-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            main {
+                padding-top: 100px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nosotros-container {
+                margin: 40px 15px;
+                padding: 28px;
+                border-radius: 12px;
+            }
+
+            main {
+                padding-top: 90px;
+            }
+
+            .nosotros-intro {
+                padding: 30px 20px;
+                border-radius: 12px;
+            }
+
+            .nosotros-intro h2 {
+                font-size: 22px;
+            }
+
+            .nosotros-intro p {
+                font-size: 15px;
+            }
+
+            .nosotros-container h2 {
+                font-size: 22px;
+                margin-bottom: 25px;
+                margin-top: 35px;
+            }
+
+            .valores, .equipo-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .estadisticas {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 30px 20px;
+            }
+
+            .mision-vision {
+                padding: 30px 20px;
+            }
+
+            .mision-vision h2 {
+                font-size: 22px;
+            }
+
+            .mision-vision-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            footer {
+                padding: 24px 15px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR DINÁMICO -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span>🏥 AppoinMed</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="doctores.html">Doctores</a></li>
+                <li><a href="especialidades.html">Especialidades</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                <li><a href="index.html#agendar" class="oculto" id="linkAgendar">Agendar</a></li>
+                <li><a href="index.html#citas" class="oculto" id="linkCitas">Mis Citas</a></li>
+                <li><a href="index.html#perfil" class="oculto" id="linkPerfil">Perfil</a></li>
+                <li><a href="#" onclick="logoutFromPage()" class="oculto logout-btn" id="btnLogout">Salir</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <div class="nosotros-container">
+        
+        <!-- INTRODUCCIÓN -->
+        <div class="nosotros-intro">
+            <h2>Sobre AppoinMed</h2>
+            <p>Somos una plataforma moderna de citas médicas dedicada a facilitar el acceso a servicios de salud de calidad. 
+            Nos comprometemos a mejorar la experiencia de pacientes y profesionales de la salud a través de la tecnología.</p>
+        </div>
+
+        <!-- NUESTRA HISTORIA -->
+        <section>
+            <h2 style="color: #0d47a1;">Nuestra Historia</h2>
+            <p style="color: #666; line-height: 1.8;">
+                AppoinMed fue fundada en 2023 con una visión clara: revolucionar la forma en que los pacientes agendaban 
+                citas médicas. Reconocimos que los sistemas tradicionales eran complicados, lentos e ineficientes. 
+                Desde entonces, hemos crecido exponencialmente, atendiendo a miles de pacientes y trabajando con cientos de 
+                profesionales de la salud en toda la región.
+            </p>
+            <p style="color: #666; line-height: 1.8;">
+                Hoy en día, somos líderes en la industria de las citas médicas digitales, comprometidos con la excelencia, 
+                la privacidad de datos y la satisfacción del usuario.
+            </p>
+        </section>
+
+        <!-- VALORES -->
+        <h2 style="color: #0d47a1;">Nuestros Valores</h2>
+        <div class="valores">
+            <div class="valor-card">
+                <div class="icono">🤝</div>
+                <h3>Confianza</h3>
+                <p>Tus datos de salud están protegidos con los más altos estándares de seguridad</p>
+            </div>
+            <div class="valor-card">
+                <div class="icono">⚡</div>
+                <h3>Innovación</h3>
+                <p>Continuamente mejoramos nuestros sistemas para ofrecerte lo último en tecnología</p>
+            </div>
+            <div class="valor-card">
+                <div class="icono">❤️</div>
+                <h3>Compromiso</h3>
+                <p>Tu salud es nuestra prioridad número uno</p>
+            </div>
+            <div class="valor-card">
+                <div class="icono">🌍</div>
+                <h3>Accesibilidad</h3>
+                <p>Hacemos que los servicios de salud sean accesibles para todos</p>
+            </div>
+        </div>
+
+        <!-- ESTADÍSTICAS -->
+        <div class="estadisticas">
+            <div class="estadistica">
+                <div class="numero">5,000+</div>
+                <div class="label">Pacientes Activos</div>
+            </div>
+            <div class="estadistica">
+                <div class="numero">150+</div>
+                <div class="label">Doctores Registrados</div>
+            </div>
+            <div class="estadistica">
+                <div class="numero">10,000+</div>
+                <div class="label">Citas Agendadas</div>
+            </div>
+            <div class="estadistica">
+                <div class="numero">4.8/5</div>
+                <div class="label">Calificación Promedio</div>
+            </div>
+        </div>
+
+        <!-- EQUIPO -->
+        <div class="equipo">
+            <h2>Nuestro Equipo Directivo</h2>
+            <div class="equipo-grid">
+                <div class="miembro">
+                    <div class="avatar">👨‍💼</div>
+                    <h4>Juan Carlos Rivera</h4>
+                    <div class="cargo">CEO & Fundador</div>
+                </div>
+                <div class="miembro">
+                    <div class="avatar">👩‍💻</div>
+                    <h4>María Sofía López</h4>
+                    <div class="cargo">CTO & Directora de Tecnología</div>
+                </div>
+                <div class="miembro">
+                    <div class="avatar">👨‍⚕️</div>
+                    <h4>Dr. Roberto Méndez</h4>
+                    <div class="cargo">Director Médico</div>
+                </div>
+                <div class="miembro">
+                    <div class="avatar">👩‍🔬</div>
+                    <h4>Dra. Patricia González</h4>
+                    <div class="cargo">Directora de Operaciones</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MISIÓN Y VISIÓN -->
+        <div class="mision-vision">
+            <h2>Misión y Visión</h2>
+            <div class="mision-vision-grid">
+                <div>
+                    <h3>Misión</h3>
+                    <p>Proporcionar una plataforma de citas médicas eficiente, segura y accesible que mejore la experiencia 
+                    de pacientes y profesionales de la salud, facilitando la comunicación y el acceso a servicios médicos 
+                    de calidad.</p>
+                </div>
+                <div>
+                    <h3>Visión</h3>
+                    <p>Ser la plataforma líder en servicios de citas médicas digitales, transformando la industria sanitaria 
+                    a través de la innovación tecnológica y el compromiso con la excelencia.</p>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 AppoinMed - Sistema de Citas Médicas. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Verificar si el usuario está autenticado cuando carga la página
+        function verificarAutenticacion() {
+            const usuarioGuardado = localStorage.getItem('usuarioActual');
+            if (usuarioGuardado) {
+                const usuario = JSON.parse(usuarioGuardado);
+                mostrarInterfazAutenticada(usuario);
+            }
+        }
+
+        // Mostrar interfaz autenticada
+        function mostrarInterfazAutenticada(usuario) {
+            document.getElementById('linkAgendar').classList.remove('oculto');
+            document.getElementById('linkCitas').classList.remove('oculto');
+            document.getElementById('linkPerfil').classList.remove('oculto');
+            document.getElementById('btnLogout').classList.remove('oculto');
+        }
+
+        // Logout desde esta página
+        function logoutFromPage() {
+            localStorage.removeItem('usuarioActual');
+            sessionStorage.clear();
+            document.getElementById('linkAgendar').classList.add('oculto');
+            document.getElementById('linkCitas').classList.add('oculto');
+            document.getElementById('linkPerfil').classList.add('oculto');
+            document.getElementById('btnLogout').classList.add('oculto');
+            window.location.href = 'index.html';
+        }
+
+        // Verificar autenticación al cargar
+        window.addEventListener('load', verificarAutenticacion);
+    </script>
+
+</body>
+</html>

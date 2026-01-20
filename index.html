@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppoinMed - Sistema de Citas Médicas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span>🏥 AppoinMed</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#inicio" onclick="mostrarSeccion('inicio')">Inicio</a></li>
+                <li><a href="doctores.html">Doctores</a></li>
+                <li><a href="especialidades.html">Especialidades</a></li>
+                <li><a href="#auth" onclick="mostrarSeccion('auth')" id="linkAcceso">Acceso</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                <li><a href="#agendar" onclick="mostrarSeccion('agendar')" class="oculto" id="linkAgendar">Agendar</a></li>
+                <li><a href="#citas" onclick="mostrarSeccion('citas')" class="oculto" id="linkCitas">Mis Citas</a></li>
+                <li><a href="#perfil" onclick="mostrarSeccion('perfil')" class="oculto" id="linkPerfil">Perfil</a></li>
+                <li><a href="#" onclick="logout()" class="oculto logout-btn" id="btnLogout">Salir</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- SECCIÓN: INICIO -->
+        <section id="inicio" class="seccion active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Bienvenido a AppoinMed</h1>
+                    <p>Tu sistema moderno de citas médicas</p>
+                    <button onclick="mostrarSeccion('auth')" class="btn btn-primary">Comenzar</button>
+                </div>
+                <div class="hero-image">
+                    <img src="Img/imagen1.png" alt="AppoinMed" class="hero-img">
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <span style="font-size: 60px;">🔒</span>
+                    </div>
+                    <h3>Seguro</h3>
+                    <p>Tus datos están protegidos</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <span style="font-size: 60px;">✅</span>
+                    </div>
+                    <h3>Fácil</h3>
+                    <p>Interfaz intuitiva y simple</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <span style="font-size: 60px;">⚡</span>
+                    </div>
+                    <h3>Rápido</h3>
+                    <p>Acceso instantáneo a tus citas</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: AUTENTICACIÓN -->
+        <section id="auth" class="seccion">
+            <div class="auth-container">
+                <!-- TABS -->
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="cambiarTab('login')">🔓 Iniciar Sesión</button>
+                    <button class="tab-btn" onclick="cambiarTab('registro')">📝 Registrarse</button>
+                </div>
+
+                <!-- LOGIN -->
+                <div id="login" class="tab-content active">
+                    <h2>Iniciar Sesión</h2>
+                    <form onsubmit="loginUsuario(event)">
+                        <div class="form-group">
+                            <label>Correo Electrónico</label>
+                            <input type="email" id="loginCorreo" required placeholder="tu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña</label>
+                            <input type="password" id="loginClave" required placeholder="Tu contraseña">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Entrar</button>
+                        <div id="loginError" class="error-message"></div>
+                    </form>
+                </div>
+
+                <!-- REGISTRO -->
+                <div id="registro" class="tab-content">
+                    <h2>Crear Cuenta</h2>
+                    <form onsubmit="registrarUsuario(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombres</label>
+                                <input type="text" id="regNombre" required placeholder="Juan">
+                            </div>
+                            <div class="form-group">
+                                <label>Apellidos</label>
+                                <input type="text" id="regApellido" required placeholder="Pérez">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Cédula</label>
+                                <input type="text" id="regCedula" required placeholder="1234567890">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="regCorreo" required placeholder="tu@email.com">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Contraseña (mín. 6 caracteres)</label>
+                                <input type="password" id="regClave" required minlength="6" placeholder="Crea una contraseña">
+                            </div>
+                            <div class="form-group">
+                                <label>Edad</label>
+                                <input type="number" id="regEdad" placeholder="25">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Teléfono</label>
+                                <input type="tel" id="regTelefono" placeholder="3001234567">
+                            </div>
+                            <div class="form-group">
+                                <label>Género</label>
+                                <select id="regGenero">
+                                    <option>Seleccionar...</option>
+                                    <option>Masculino</option>
+                                    <option>Femenino</option>
+                                    <option>Otro</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Registrarse</button>
+                        <div id="registroError" class="error-message"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: DASHBOARD (Solo si está autenticado) -->
+        <section id="dashboard" class="seccion oculto">
+            <div class="welcome-box">
+                <h2>Hola, <span id="nombreUsuario"></span>! 👋</h2>
+                <p>Bienvenido a tu panel de citas médicas</p>
+            </div>
+
+            <div class="dashboard-actions">
+                <button class="action-btn" onclick="mostrarSeccion('agendar')">
+                    <span>📋</span>
+                    <h3>Agendar Cita</h3>
+                    <p>Reserva una cita con un especialista</p>
+                </button>
+                <button class="action-btn" onclick="mostrarSeccion('citas')">
+                    <span>📚</span>
+                    <h3>Mis Citas</h3>
+                    <p>Ver todas tus citas</p>
+                </button>
+                <button class="action-btn" onclick="mostrarSeccion('perfil')">
+                    <span>⚙️</span>
+                    <h3>Mi Perfil</h3>
+                    <p>Editar tu información</p>
+                </button>
+            </div>
+
+            <div class="proximas-citas">
+                <h3>📅 Próximas Citas</h3>
+                <div id="citasProximas" class="citas-list"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: AGENDAR CITA -->
+        <section id="agendar" class="seccion oculto">
+            <h2>📋 Agendar una Cita</h2>
+            <form onsubmit="agendarCita(event)" class="form-cita">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="citaNombre" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Correo</label>
+                    <input type="email" id="citaCorreo" readonly>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fecha de la Cita *</label>
+                        <input type="date" id="citaFecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Especialidad</label>
+                        <select id="citaEspecialidad">
+                            <option>Consulta General</option>
+                            <option>Cardiología</option>
+                            <option>Dermatología</option>
+                            <option>Oftalmología</option>
+                            <option>Odontología</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Observaciones</label>
+                    <textarea id="citaObservaciones" placeholder="Describe brevemente tu condición..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">✓ Agendar Cita</button>
+                <div id="agendarError" class="error-message"></div>
+                <div id="agendarExito" class="success-message"></div>
+            </form>
+        </section>
+
+        <!-- SECCIÓN: MIS CITAS -->
+        <section id="citas" class="seccion oculto">
+            <h2>📋 Mis Citas Médicas</h2>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="filtrarCitas('proximas')">📅 Próximas</button>
+                <button class="tab-btn" onclick="filtrarCitas('completadas')">✓ Completadas</button>
+            </div>
+
+            <div id="citasList" class="citas-list"></div>
+        </section>
+
+        <!-- SECCIÓN: PERFIL -->
+        <section id="perfil" class="seccion oculto">
+            <h2>👤 Mi Perfil</h2>
+            <form onsubmit="actualizarPerfil(event)" class="form-perfil">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombres</label>
+                        <input type="text" id="perfilNombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Apellidos</label>
+                        <input type="text" id="perfilApellido" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Correo</label>
+                        <input type="email" id="perfilCorreo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" id="perfilTelefono">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Edad</label>
+                        <input type="number" id="perfilEdad">
+                    </div>
+                    <div class="form-group">
+                        <label>Género</label>
+                        <select id="perfilGenero">
+                            <option>Seleccionar...</option>
+                            <option>Masculino</option>
+                            <option>Femenino</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">💾 Guardar Cambios</button>
+                <div id="perfilError" class="error-message"></div>
+                <div id="perfilExito" class="success-message"></div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 AppoinMed - Sistema de Gestión de Citas Médicas</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preguntas Frecuentes - AppoinMed</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .faq-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .faq-intro {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .faq-intro h1 {
+            color: #0d47a1;
+        }
+        .faq-intro p {
+            color: #666;
+            font-size: 16px;
+        }
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .faq-item {
+            background: white;
+            border-left: 5px solid #0d47a1;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .faq-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .faq-pregunta {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f9f9f9;
+            transition: background 0.3s ease;
+        }
+        .faq-pregunta:hover {
+            background: #f0f0f0;
+        }
+        .faq-pregunta h3 {
+            margin: 0;
+            color: #0d47a1;
+            font-size: 16px;
+            text-align: left;
+            flex: 1;
+        }
+        .faq-icono {
+            font-size: 20px;
+            color: #0d47a1;
+            transition: transform 0.3s ease;
+        }
+        .faq-item.activo .faq-icono {
+            transform: rotate(180deg);
+        }
+        .faq-respuesta {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: #666;
+            line-height: 1.6;
+        }
+        .faq-item.activo .faq-respuesta {
+            padding: 0 20px 20px 20px;
+            max-height: 500px;
+        }
+        .categorias {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .categoria-btn {
+            padding: 12px 20px;
+            border: 2px solid #0d47a1;
+            background: white;
+            color: #0d47a1;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .categoria-btn.activa {
+            background: #0d47a1;
+            color: white;
+        }
+        .categoria-btn:hover {
+            background: #0d47a1;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span>🏥 AppoinMed</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="doctores.html">Doctores</a></li>
+                <li><a href="especialidades.html">Especialidades</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="faq-container">
+        
+        <div class="faq-intro">
+            <h1>Preguntas Frecuentes</h1>
+            <p>Encuentra respuestas a las preguntas más comunes sobre AppoinMed</p>
+        </div>
+
+        <!-- LISTA DE PREGUNTAS FRECUENTES -->
+        <div class="faq-list">
+
+            <!-- PREGUNTA 1 -->
+            <div class="faq-item">
+                <div class="faq-pregunta" onclick="toggleFAQ(this)">
+                    <h3>¿Cómo me registro en AppoinMed?</h3>
+                    <span class="faq-icono">▼</span>
+                </div>
+                <div class="faq-respuesta">
+                    Para registrarte en AppoinMed es muy simple. Ve a la sección "Acceso" en el inicio, selecciona "Registrarse" 
+                    y completa el formulario con tus datos personales. Una vez registrado, podrás acceder a todas las funciones 
+                    de la plataforma.
+                </div>
+            </div>
+
+            <!-- PREGUNTA 2 -->
+            <div class="faq-item">
+                <div class="faq-pregunta" onclick="toggleFAQ(this)">
+                    <h3>¿Es seguro guardar mis datos personales?</h3>
+                    <span class="faq-icono">▼</span>
+                </div>
+                <div class="faq-respuesta">
+                    Sí, garantizamos la seguridad de tus datos con los más altos estándares de encriptación. Tu información 
+                    de salud está completamente protegida y no se comparte con terceros sin tu consentimiento.
+                </div>
+            </div>
+
+            <!-- PREGUNTA 3 -->
+            <div class="faq-item">
+                <div class="faq-pregunta" onclick="toggleFAQ(this)">
+                    <h3>¿Cómo agendo una cita con un doctor?</h3>
+                    <span class="faq-icono">▼</span>
+                </div>
+                <div class="faq-respuesta">
+                    Después de iniciar sesión, ve a la sección "Agendar Cita", selecciona el doctor y especialidad que necesites, 
+                    elige la fecha y hora disponible que prefieras, agrega observaciones si lo necesitas y confirma la cita. 
+                    Recibirás una confirmación inmediata.
+                </div>
+            </div>
+
+            <!-- PREGUNTA 4 -->
+            <div class="faq-item">
+                <div class="faq-pregunta" onclick="toggleFAQ(this)">
+                    <h3>¿Puedo cambiar o cancelar una cita agendada?</h3>
+                    <span class="faq-icono">▼</span>
+                </div>
+                <div class="faq-respuesta">
+                    Sí, puedes modificar tu cita. Ve a "Mis Citas", selecciona la cita que deseas cambiar y actualiza la 
+                    fecha y hora. Para cancelar, selecciona la opción de cancelación. Te recomendamos hacerlo con al menos 
+                    24 horas de anticipación.
+                </div>
+            </div>
+
+            <!-- PREGUNTA 5 -->
+            <div class="faq-item">
+                <div class="faq-pregunta" onclick="toggleFAQ(this)">
+                    <h3>¿Qué especialidades están disponibles?</h3>
+                    <span class="faq-icono">▼</span>
+                </div>
+                <div class="faq-respuesta">
+                    Contamos con especialidades incluyendo: Cardiología, Pediatría, Dermatología, Ginecología, Oftalmología 
+                    y Psicología. Cada especialidad cuenta con profesionales altamente calificados. Visita nuestra sección 
+                    "Especialidades" para más información.
+                </div>
+            </div>
+
+            <!-- PREGUNTA 6 -->
+            <div class="faq-item">
+                <div class="faq-pregunta" onclick="toggleFAQ(this)">
+                    <h3>¿Cómo veo mi historial de citas?</h3>
+                    <span class="faq-icono">▼</span>
+                </div>
+                <div class="faq-respuesta">
+                    En la sección "Mis Citas" encontrarás todas tus citas organizadas por próximas y completadas. Puedes ver 
+                    detalles de cada cita, el doctor asignado, la fecha y hora, y notas de la consulta.
+                </div>
+            </div>
+
+            <!-- PREGUNTA 7 -->
+            <div class="faq-item">
+                <div class="faq-pregunta" onclick="toggleFAQ(this)">
+                    <h3>¿Cómo puedo actualizar mi perfil?</h3>
+                    <span class="faq-icono">▼</span>
+                </div>
+                <div class="faq-respuesta">
+                    Ve a la sección "Perfil" en el menú. Aquí puedes actualizar tu información personal, cambiar tu contraseña 
+                    y revisar tus datos de contacto. Los cambios se guardan automáticamente.
+                </div>
+            </div>
+
+            <!-- PREGUNTA 8 -->
+            <div class="faq-item">
+                <div class="faq-pregunta" onclick="toggleFAQ(this)">
+                    <h3>¿Cuál es el horario de atención?</h3>
+                    <span class="faq-icono">▼</span>
+                </div>
+                <div class="faq-respuesta">
+                    Nuestro equipo está disponible Lunes a Viernes de 8:00 a 20:00 horas, y Sábados de 9:00 a 14:00. 
+                    Los domingos estamos cerrados. Para emergencias fuera de horario, contáctanos al teléfono de emergencias.
+                </div>
+            </div>
+
+            <!-- PREGUNTA 9 -->
+            <div class="faq-item">
+                <div class="faq-pregunta" onclick="toggleFAQ(this)">
+                    <h3>¿Hay algún costo por usar AppoinMed?</h3>
+                    <span class="faq-icono">▼</span>
+                </div>
+                <div class="faq-respuesta">
+                    AppoinMed es completamente gratuito para registrarse y agendar citas. Solo pagarás los servicios médicos 
+                    que utilices, según los aranceles del consultorio o doctor seleccionado.
+                </div>
+            </div>
+
+            <!-- PREGUNTA 10 -->
+            <div class="faq-item">
+                <div class="faq-pregunta" onclick="toggleFAQ(this)">
+                    <h3>¿Qué hago si olvidé mi contraseña?</h3>
+                    <span class="faq-icono">▼</span>
+                </div>
+                <div class="faq-respuesta">
+                    En la pantalla de login, haz clic en "Olvidé mi contraseña". Ingresa tu correo electrónico y recibirás 
+                    instrucciones para recuperar tu contraseña. Por seguridad, verifica que sea la dirección correcta.
+                </div>
+            </div>
+
+            <!-- PREGUNTA 11 -->
+            <div class="faq-item">
+                <div class="faq-pregunta" onclick="toggleFAQ(this)">
+                    <h3>¿Puedo ver información sobre los doctores?</h3>
+                    <span class="faq-icono">▼</span>
+                </div>
+                <div class="faq-respuesta">
+                    Sí, en la sección "Doctores" puedes ver el perfil de todos nuestros profesionales incluyendo su especialidad, 
+                    años de experiencia, calificaciones de otros pacientes y disponibilidad horaria.
+                </div>
+            </div>
+
+            <!-- PREGUNTA 12 -->
+            <div class="faq-item">
+                <div class="faq-pregunta" onclick="toggleFAQ(this)">
+                    <h3>¿Cómo contacto al equipo de soporte?</h3>
+                    <span class="faq-icono">▼</span>
+                </div>
+                <div class="faq-respuesta">
+                    Puedes contactarnos a través de nuestra sección "Contacto" por correo electrónico, teléfono o enviando 
+                    un mensaje directo. Responderemos a tu consulta en un plazo máximo de 24 horas.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer style="background: #0d47a1; color: white; text-align: center; padding: 20px; margin-top: 60px;">
+        <p>&copy; 2026 AppoinMed - Sistema de Citas Médicas. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function toggleFAQ(element) {
+            const faqItem = element.closest('.faq-item');
+            
+            // Cerrar otros items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('activo');
+                }
+            });
+            
+            // Toggle del item actual
+            faqItem.classList.toggle('activo');
+        }
+    </script>
+
+</body>
+</html>

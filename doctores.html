@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctores - AppoinMed</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Formulario.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0d47a1 0%, #1565c0 50%, #1976d2 100%);
+            min-height: 100vh;
+        }
+
+        main {
+            padding-top: 110px;
+        }
+
+        .doctores-container {
+            max-width: 1200px;
+            margin: 80px auto 40px;
+            padding: 50px 30px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .doctores-container h1 {
+            color: #0d47a1;
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            margin: 0 0 20px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .doctores-container > p {
+            color: #666666;
+            font-size: 16px;
+            text-align: center;
+            margin: 0 0 40px 0;
+        }
+
+        .doctores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+            margin-top: 40px;
+        }
+
+        .doctor-card {
+            background: #f8f9fa;
+            border-radius: 14px;
+            padding: 32px 28px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #0d47a1;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(13, 71, 161, 0.15);
+            border-color: #1976d2;
+        }
+
+        .doctor-card h3 {
+            color: #0d47a1;
+            margin: 0 0 16px 0;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .doctor-info {
+            font-size: 15px;
+            color: #555555;
+            line-height: 1.8;
+        }
+
+        .doctor-info p {
+            margin: 8px 0;
+        }
+
+        .doctor-info strong {
+            color: #0d47a1;
+            font-weight: 600;
+        }
+
+        .especialidad {
+            display: inline-block;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f0f7ff 100%);
+            color: #0d47a1;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 16px;
+            font-weight: 600;
+            border: 1px solid #bbdefb;
+        }
+
+        .rating {
+            color: #ffc107;
+            margin-top: 14px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .doctores-container {
+                margin: 60px 20px;
+                padding: 40px;
+            }
+
+            .doctores-container h1 {
+                font-size: 28px;
+            }
+
+            .doctores-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 24px;
+            }
+
+            main {
+                padding-top: 100px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .doctores-container {
+                margin: 40px 15px;
+                padding: 28px;
+                border-radius: 12px;
+            }
+
+            main {
+                padding-top: 90px;
+            }
+
+            .doctores-container h1 {
+                font-size: 22px;
+                margin-bottom: 16px;
+            }
+
+            .doctores-container > p {
+                font-size: 14px;
+                margin-bottom: 30px;
+            }
+
+            .doctores-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .doctor-card {
+                padding: 24px;
+            }
+
+            .doctor-card h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR DINÁMICO -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span>🏥 AppoinMed</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="doctores.html">Doctores</a></li>
+                <li><a href="especialidades.html">Especialidades</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                <li><a href="index.html#agendar" class="oculto" id="linkAgendar">Agendar</a></li>
+                <li><a href="index.html#citas" class="oculto" id="linkCitas">Mis Citas</a></li>
+                <li><a href="index.html#perfil" class="oculto" id="linkPerfil">Perfil</a></li>
+                <li><a href="#" onclick="logoutFromPage()" class="oculto logout-btn" id="btnLogout">Salir</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <div class="doctores-container">
+            <h1>Nuestros Doctores</h1>
+            <p>Conoce a nuestro equipo de profesionales de la salud</p>
+
+            <div class="doctores-grid">
+                <!-- Doctor 1 -->
+                <div class="doctor-card">
+                    <h3>👨‍⚕️ Dr. Carlos Méndez</h3>
+                    <div class="doctor-info">
+                        <p><strong>Especialidad:</strong> Cardiología</p>
+                        <p><strong>Experiencia:</strong> 15 años</p>
+                        <p><strong>Teléfono:</strong> +56 9 2345 6789</p>
+                        <p><strong>Disponibilidad:</strong> Lunes a Viernes</p>
+                    </div>
+                    <div class="especialidad">Cardiología</div>
+                    <div class="rating">⭐⭐⭐⭐⭐ 4.9/5</div>
+                </div>
+
+                <!-- Doctor 2 -->
+                <div class="doctor-card">
+                    <h3>👩‍⚕️ Dra. Patricia González</h3>
+                    <div class="doctor-info">
+                        <p><strong>Especialidad:</strong> Pediatría</p>
+                        <p><strong>Experiencia:</strong> 12 años</p>
+                        <p><strong>Teléfono:</strong> +56 9 3456 7890</p>
+                        <p><strong>Disponibilidad:</strong> Lunes a Sábado</p>
+                    </div>
+                    <div class="especialidad">Pediatría</div>
+                    <div class="rating">⭐⭐⭐⭐⭐ 4.8/5</div>
+                </div>
+
+                <!-- Doctor 3 -->
+                <div class="doctor-card">
+                    <h3>👨‍⚕️ Dr. Roberto Silva</h3>
+                    <div class="doctor-info">
+                        <p><strong>Especialidad:</strong> Dermatología</p>
+                        <p><strong>Experiencia:</strong> 18 años</p>
+                        <p><strong>Teléfono:</strong> +56 9 4567 8901</p>
+                        <p><strong>Disponibilidad:</strong> Lunes a Viernes</p>
+                    </div>
+                    <div class="especialidad">Dermatología</div>
+                    <div class="rating">⭐⭐⭐⭐⭐ 4.7/5</div>
+                </div>
+
+                <!-- Doctor 4 -->
+                <div class="doctor-card">
+                    <h3>👩‍⚕️ Dra. Mariana López</h3>
+                    <div class="doctor-info">
+                        <p><strong>Especialidad:</strong> Ginecología</p>
+                        <p><strong>Experiencia:</strong> 14 años</p>
+                        <p><strong>Teléfono:</strong> +56 9 5678 9012</p>
+                        <p><strong>Disponibilidad:</strong> Lunes a Viernes</p>
+                    </div>
+                    <div class="especialidad">Ginecología</div>
+                    <div class="rating">⭐⭐⭐⭐⭐ 4.9/5</div>
+                </div>
+
+                <!-- Doctor 5 -->
+                <div class="doctor-card">
+                    <h3>👨‍⚕️ Dr. Fernando Rojas</h3>
+                    <div class="doctor-info">
+                        <p><strong>Especialidad:</strong> Oftalmología</p>
+                        <p><strong>Experiencia:</strong> 20 años</p>
+                        <p><strong>Teléfono:</strong> +56 9 6789 0123</p>
+                        <p><strong>Disponibilidad:</strong> Lunes a Sábado</p>
+                    </div>
+                    <div class="especialidad">Oftalmología</div>
+                    <div class="rating">⭐⭐⭐⭐⭐ 5.0/5</div>
+                </div>
+
+                <!-- Doctor 6 -->
+                <div class="doctor-card">
+                    <h3>👩‍⚕️ Dra. Alejandra Morales</h3>
+                    <div class="doctor-info">
+                        <p><strong>Especialidad:</strong> Psicología</p>
+                        <p><strong>Experiencia:</strong> 10 años</p>
+                        <p><strong>Teléfono:</strong> +56 9 7890 1234</p>
+                        <p><strong>Disponibilidad:</strong> Martes a Viernes</p>
+                    </div>
+                    <div class="especialidad">Psicología</div>
+                    <div class="rating">⭐⭐⭐⭐⭐ 4.8/5</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 AppoinMed - Sistema de Citas Médicas. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Verificar si el usuario está autenticado cuando carga la página
+        function verificarAutenticacion() {
+            const usuarioGuardado = localStorage.getItem('usuarioActual');
+            if (usuarioGuardado) {
+                const usuario = JSON.parse(usuarioGuardado);
+                mostrarInterfazAutenticada(usuario);
+            }
+        }
+
+        // Mostrar interfaz autenticada
+        function mostrarInterfazAutenticada(usuario) {
+            document.getElementById('linkAgendar').classList.remove('oculto');
+            document.getElementById('linkCitas').classList.remove('oculto');
+            document.getElementById('linkPerfil').classList.remove('oculto');
+            document.getElementById('btnLogout').classList.remove('oculto');
+        }
+
+        // Logout desde esta página
+        function logoutFromPage() {
+            localStorage.removeItem('usuarioActual');
+            sessionStorage.clear();
+            document.getElementById('linkAgendar').classList.add('oculto');
+            document.getElementById('linkCitas').classList.add('oculto');
+            document.getElementById('linkPerfil').classList.add('oculto');
+            document.getElementById('btnLogout').classList.add('oculto');
+            window.location.href = 'index.html';
+        }
+
+        // Verificar autenticación al cargar
+        window.addEventListener('load', verificarAutenticacion);
+    </script>
+
+</body>
+</html>
